@@ -1,4 +1,4 @@
-## problem description
+## Problem Description
 This project attempts to create a Wordpress plugin that can automatically identify related posts so that they can be displayed on relevant web pages.  A genetic algorithm is used to optimize the groups of posts that are considered related.  The posts that are determined to be related can then be displayed on a side bar of the webpage with a separate Wordpress plugin.   
   
 Wordpress posts are used in this project, but the algorithm could apply to any type of webpage, from blog posts or news articles to item pages in an online store.  
