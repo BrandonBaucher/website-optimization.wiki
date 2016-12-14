@@ -5,13 +5,13 @@ Histogram videos
 
 
 ### Population 10
-[![ScreenShot](https://img.youtube.com/vi/08dOZaToXxM/0.jpg)](https://youtu.be/08dOZaToXxM)
+![generation by generation histogram, population size = 10](https://github.com/BrandonBaucher/website-optimization/blob/develop/results/ps10_mr10_g100/hist_ps10_mr10_g100.gif?raw=true)
 
 ### Population 50
-[![ScreenShot](https://img.youtube.com/vi/Yn80U58iRE4/0.jpg)](https://youtu.be/Yn80U58iRE4)
+![generation by generation histogram, population size = 50](https://github.com/BrandonBaucher/website-optimization/blob/develop/results/ps50_mr10_g100/hist_ps50_mr10_g100.gif?raw=true)
 
 ### Population 100
-[![ScreenShot](https://img.youtube.com/vi/VorfCn9LWUs/0.jpg)](https://youtu.be/VorfCn9LWUs)
+![generation by generation histogram, population size = 100](https://github.com/BrandonBaucher/website-optimization/blob/develop/results/ps100_mr10_g100/hist_ps100_mr10_g100.gif?raw=true)
 
 ## Limitations
 describe limitations of our model
