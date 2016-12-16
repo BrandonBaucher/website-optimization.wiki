@@ -1,2 +1,10 @@
-php
-plugin status
+## Wordpress Integration
+In an attempt to make this project more usable going forward, it was developed primarily in PHP as a means of making integration with WordPress smoother since all of WordPress' back end that plugin developers and website operators would encounter is PHP. Also, by using PHP, it is possible to access the database for the WordPress server with a simple header include and various function calls provided by WordPress. This allows for easy access to things such as retrieving data from the backend about current pages and posts on the website, as well as a safe path to retrieve the AJAX calls that send click rates back from the users to the web server. 
+
+## Plugin Status
+Currently, the plugin is capable of reading and writing to the database to edit the tags on a post. A separate preexisting plugin can then be used to make related posts appear at the bottom of a page by selecting posts with the same tag. In addition, the Javascript has been created to handle the determination of success for an instance of the page and return that to the web server and the GA script. 
+
+Some additional work would need to be done with respect to the website integration to complete this project into a usable plugin on WordPress. Some specific tasks are as follows:
+* Develop a schema or an entirely new method for modifying which posts appear based on the GA. The method that was originally developed using tags was never completed for allowing many pages on a website. Also, if tags are being used, the process of switching which individuals are being displayed at a time is non-trivial, which is why it would be best to move away from the tag method in favor of a lower level method of control.
+* Another thing that needs some work is determining how the GA should be stored on the server. Since the AJAX functions as a callback, it would be best to have that callback script do all of the updating for the GA, however, for this to work, the GA object must be stored externally from the script. Possible options for this which have been looked into but not implemented include storing it in the database, or saving it as a global variable from another script that could be included in the callback, similarly to how the WordPress database object, `$wpdb`, already functions.
+* A third task which could be done as an improvement would be the modification of the GA algorithm to add a condition to reset the population when certain conditions (ie. poor click rates) are met.
