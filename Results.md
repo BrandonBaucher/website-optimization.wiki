@@ -1,9 +1,12 @@
 ## Web Traffic Simulations
-Histogram videos
 
+Since we would have been unable to generate sufficient click rates on our website to facilitate testing of the genetic algorithm, we implemented a fairly simple test case to verify the functionality without a need for many users. This test took the form of a [php](https://github.com/BrandonBaucher/website-optimization/blob/develop/ga/verification2.php) script on the backend of the server. While this does not simulate the full functionality of such a plugin, it did serve to verify that the GA was functional and was able to correctly select the better performing posts and some results for this testing is shown below.  
 
+The figures below show gif's of the rate of appearance in certain genes(related posts) in generations 1 through 100. The blue line behind the histogram indicates the PDF that was used to weight the posts' click rates. So for the purpose of this test, it was assumed that the closer the post was to 500, the better it would perform in terms of click through rates. From this, it can be seen that the initial population starts with a fully random, mostly uniform distribution of genes, but by the 100th generation the gene distribution has already closed in on the genes nearer to 500.  
 
+The test was run for a variety of population sizes to show the effect that the amount of traffic would play on the algorithm selection. It is clear from the figures that the smaller population sizes tend to have less good genes in their final step. This is due to the fact that there are less genes total in their starting population and therefor, they end up with less variety of good genes at the end. Even with a relatively high mutation rate, the chances of these unselected genes making their way into the gene pool is slim. For this reason, a better result comes from ensuring more individuals are in the initial population, such as by increasing the population size. This of course means that to maintain an adequate number of website visits per individual, the traffic rate to the website must be much higher, or else the algorithm will take an unusable amount of time to collect data. 
 
+## Histogram videos
 ### Population 10
 ![generation by generation histogram, population size = 10](https://github.com/BrandonBaucher/website-optimization/blob/develop/results/ps10_mr10_g100/hist_ps10_mr10_g100.gif?raw=true)
 
@@ -14,9 +17,12 @@ Histogram videos
 ![generation by generation histogram, population size = 100](https://github.com/BrandonBaucher/website-optimization/blob/develop/results/ps100_mr10_g100/hist_ps100_mr10_g100.gif?raw=true)
 
 ## Limitations
-describe limitations of our model
-describe need for high traffic
-wordpress integration is a work in progress
+As discussed above, a big limitation to this algorithm is the amount of traffic data necessary to run this algorithm. Since it is desirable to have all or most of the available genes appear in the starting population multiple times, the size of the population must scale with the size of the webpage it is being used on. Additionally, each individual in a population should be sent to end users a sufficient number of times to get a good estimate of its actual fitness. It was not yet possible to test exactly what the bounds are on how much traffic is needed per post, but it is likely that it would be fairly high to obtain good results. 
+
+Another limitation of the current design is that it is very hard for new posts/pages to be added to the related list while running. Since there is such a small chance of mutation, and then a relatively small chance that the new gene will survive, it is unlikely that the algorithm could update and add a new gene midway through running. For the current implementation, the GA script would actually need to be restarted with a new population if the old converged population was no longer generating high click through rates. This could be rectified in the future by implementing some sort of check to determine if a population was no longer successful at generating user clicks due to changing preferences or new posts. One possibility would be to check when the mean click rate has dropped below a certain point as well as when the gene pool size has dropped below a certain rate, and at that point in time, purge a large portion of the population to allow new genes to come in, effectively starting over the GA automatically.
+
+A current point of improvement for this tool would be the integration with WordPress. Since the purpose of this project was to demonstrate a genetic algorithm which would be capable of determining strength of relations between posts/pages on a website, code modified tags in the web server database were investigated as the means of controlling which posts appear on a page. While this works fine for proof of concept, it would scale very badly into larger websites, even those with only 10's of pages. This is due to the fact that each web page needs a set of user tags for each individual in the population. Combine that with the fact that each page needs its own GA in the current model and the managing of those tags and selection of which related pages to view for an individual becomes challenging. For this reason, it would be better to investigate deeper into the back end of WordPress and determine a way to physically modify the webpage for each individual to send to the user.
+
 
 ## Advantages
-talk about advantages over user defined tags/ other solutions
+The benefit of using a genetic algorithm over other forms of relating pages, such as user defined tags or keywords, is that the GA can be made adaptive as people's interests change over time. For instance, after a few months people may lose interest in a page that previously had a high click through rate. The GA would be able to detect this via the lower click through rates and a change could be made to replace that gene with a newer one. In addition, it would be possible to weight the starting population with things such as user defined tags or keywords in an effort to speed up convergence of the ideal population if testing shows that that process would be successful.
